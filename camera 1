@@ -1,0 +1,77 @@
+import cv2
+
+cap = cv2.VideoCapture(0)
+
+if not cap.isOpened():
+    print("카메라를 열 수 없습니다.")
+    exit()
+
+while True:
+    ret, frame = cap.read()
+    if not ret:
+         print("프레임을 읽을 수 없습니다.")
+         break
+
+    cv2.imshow("Camera", frame)
+
+
+#'q'를 누르면 종료/ 키보드 입력을 1ms 동안 기다림/ ord('q'): 문자를 숫자로 바꾸어줌/ 0xFF 는 하위 8 비트만 남기는 연산,,os 마다 waitkey() 가 반환하는 값이 다르므로 뒤쪽 1바이트만 비교하려고 사용함
+    if cv2.waitkey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+
+----------------------------------------------------------
+# 이미지 불러오기
+
+import cv2
+
+img = cv2.imread('lenna.jpg')
+
+cv2.imshow('Image', img)
+# 키입력 대기 (0: 무한대기)
+cv2.waitkey(0)
+
+# 모든 창 닫기
+cv2.destroyAllwindows()
+------------------------------------------------------------
+# 이미지 크롭
+import cv2
+
+img = cv2.imread('lenna.jpg')
+# 이미지 크기 확인 (높이, 너비, 채널)
+h, w, c = img.shape
+ print(f"원본 이미지 크기: {w}*{h}")
+
+# 크롭할 영역 지정 [y 시작: y 끝, x 시작: x 끝]
+cropped_img = img[100:300, 100:400]
+
+#크롭된 이미지 출력
+cv2.imshow('Cropped Image', cropped_img)
+cv2.waitkey(0)
+cv2.destroyAllWindows()
+
+---------------------------------------------------------
+# 색상 공간 변환
+
+import cv2
+
+image = cv2.imread("lenna.jpg")
+
+if image is None:
+     print("이미지를 읽을 수 없습니다.")
+     exit()
+print(f"이미지 크기: {image.shape}")
+
+rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+hsv_image =cv2.cvtColor(image, cv2.COLOR_BGR2HSV)
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+cv2.imshow("Original Image", image)
+cv2.imshow("RGBscale Image", rgb_image)
+cv2.imshow("HSV Image", hsv_image)
+cv2.imshow("Grayscale Image", gray_image)
+
+cv2.waitkey(0)
+cv2.destroyAllWindows()
